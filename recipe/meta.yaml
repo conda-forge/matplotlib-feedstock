@@ -89,8 +89,7 @@ outputs:
       run:
         - python
         # osx has its own backend; pyside6 not available on ppc;
-        # pyside6 supports only gil enabled cpython
-        - pyside6 >=6.7.2  # [python_impl == "cpython" and (not is_freethreading) and not (osx or ppc64le) and not is_freethreading]
+        - pyside6 >=6.7.2  # [not (osx or ppc64le)]
         - tornado >=5
         - {{ pin_subpackage('matplotlib-base', max_pin="x.x.x") }}
     test:
