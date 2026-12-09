@@ -12,8 +12,7 @@ source:
   sha256: 14b555ae7477ff593d842fba9714b5cbc6ea1db9461d2ea9d6da3ec0dc420f1a
 
 build:
-  number: 1
-  skip: true  # [py<311]
+  number: 2
 
 # to avoid creating redundant CI jobs, conda-smithy needs python
 # to be used in all outputs, including the implicit global one.
@@ -35,7 +34,7 @@ outputs:
         - {{ compiler('c') }}
         - {{ compiler('cxx') }}
         - cmake                                  # [win]
-        - pkg-config
+        - pkgconf
         - libtool                                # [unix]
         - ninja
       host:
@@ -90,8 +89,7 @@ outputs:
       run:
         - python
         # osx has its own backend; pyside6 not available on ppc;
-        # pyside6 supports only gil enabled cpython
-        - pyside6 >=6.7.2  # [python_impl == "cpython" and (not is_freethreading) and not (osx or ppc64le) and not is_freethreading]
+        - pyside6 >=6.7.2  # [not (osx or ppc64le)]
         - tornado >=5
         - {{ pin_subpackage('matplotlib-base', max_pin="x.x.x") }}
     test:

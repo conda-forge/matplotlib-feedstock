@@ -1,3 +1,5 @@
+DOCKER_PLATFORM:
+- linux/amd64
 c_compiler:
 - gcc
 c_compiler_version:
@@ -18,8 +20,6 @@ docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 freetype:
 - '2'
-is_freethreading:
-- false
 libraqm_devel:
 - '0.11'
 numpy:
@@ -30,8 +30,6 @@ pin_run_as_build:
     max_pin: x.x
 python:
 - 3.14.* *_cp314
-python_impl:
-- cpython
 qhull:
 - '2020.2'
 target_platform:
@@ -41,6 +39,3 @@ tk:
 zip_keys:
 - - c_compiler_version
   - cxx_compiler_version
-- - python
-  - channel_sources
-  - is_freethreading
