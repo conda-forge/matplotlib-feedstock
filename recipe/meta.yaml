@@ -35,7 +35,7 @@ outputs:
         - {{ compiler('c') }}
         - {{ compiler('cxx') }}
         - cmake                                  # [win]
-        - pkg-config
+        - pkgconf
         - libtool                                # [unix]
         - ninja
       host:
